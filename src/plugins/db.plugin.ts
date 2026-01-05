@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 
 async function postgrePlugin(fastify:FastifyInstance) {
     const postgresInstance = () => {
-        const sql = postgres();
+        const sql = postgres(`${process.env.PG_DB_URL}`);
         return sql;
     }
 

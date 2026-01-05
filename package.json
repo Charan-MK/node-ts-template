@@ -4,8 +4,9 @@
     "main": "index.js",
     "scripts": {
         "build": "tsc",
+        "dev:build": "tsc --watch",
         "start": "node dist/index.js",
-        "dev": "tsc --watch ./ ./src",
+        "dev": "nodemon dist/index.js",
         "test": "jest --passWithNoTests --runInBand",
         "lint": "eslint src --ext .ts"
     },
