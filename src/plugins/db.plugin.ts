@@ -1,15 +1,23 @@
 import postgres from 'postgres';
-import fastifyPlugin from 'fastify-plugin';
+import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
 
-async function postgrePlugin(fastify:FastifyInstance) {
-    const postgresInstance = () => {
-        const sql = postgres(`${process.env.PG_DB_URL}`);
-        return sql;
-    }
+async function postgrePlugin(fastify: FastifyInstance) {
+    try {
+        // Create a single shared connection pool
+        const sql = postgres(process.env.PG_DB_URL as string);
 
-    fastify.decorate('postgresInstance', postgresInstance)
+        // Decorate Fastify instance with the pool
+        fastify.decorate('postgresInstance', sql);
+
+        // Close pool on server shutdown
+        fastify.addHook('onClose', async () => {
+            await sql.end();
+        });
+    } catch (error) {
+        const err = error as Error;
+        fastify.log.error('error creating postgres client %O', err);
+    }
 }
 
-export default fastifyPlugin(postgrePlugin);
- 
+export default fp(postgrePlugin);

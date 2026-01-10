@@ -9,6 +9,9 @@
         // See also https://aka.ms/tsconfig/module
         "module": "nodenext",
         "target": "esnext",
+        "moduleResolution": "nodenext",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
         // For nodejs:
         // "lib": ["esnext"],
         "types": [
@@ -32,16 +35,21 @@
         // Recommended Options
         "strict": true,
         "jsx": "react-jsx",
-        "verbatimModuleSyntax": true,
+        "verbatimModuleSyntax": false,
         "isolatedModules": true,
         "noUncheckedSideEffectImports": true,
         "moduleDetection": "force",
         "skipLibCheck": true,
+        
     },
+    "include": [
+        "src",
+        "test",
+    ],
     "exclude": [
         "node_modules",
         "eslint.config.ts",
-        "jest.config.js",
         "dist",
+        "jets.config.ts"
     ]
 }

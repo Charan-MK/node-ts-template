@@ -34,6 +34,7 @@ npm run build
 - `npm run start` — run the compiled app (`node dist/index.js`)
 - `npm run dev` — run `nodemon dist/index.js` for development
 - `npm run test` — run tests with Jest
+- `npm run mycmd` — run the app with `tsx watch`
 - `npm run lint` — run ESLint on `src`
 
 ## Running
